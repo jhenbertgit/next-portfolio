@@ -7,7 +7,7 @@ This is my portfolio website.
 ### Prerequisites
 
 - Node.js (v18.0.0 or higher)
-- npm or yarn or pnpm
+- pnpm (recommended package manager)
 - Git
 
 ### Environment Setup
@@ -22,12 +22,10 @@ cd next-portfolio
 2. Install dependencies
 
 ```bash
-npm install
-# or
-yarn install
-# or
 pnpm install
 ```
+
+> **Note:** This project uses pnpm as the package manager. If you don't have pnpm installed, run `npm install -g pnpm`
 
 3. Set up environment variables
 
@@ -40,10 +38,6 @@ Edit `.env.local` with your configuration values.
 4. Start development server
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
 pnpm dev
 ```
 
@@ -82,19 +76,27 @@ The application will be available at [http://localhost:3000](http://localhost:30
 
 ```bash
 # Development
-npm run dev         # Start development server
+pnpm dev            # Start development server
 
-# Testing
-npm run test       # Run tests
-npm run test:watch # Run tests in watch mode
+# Testing - Unit Tests
+pnpm test              # Run unit tests
+pnpm test:watch        # Run unit tests in watch mode
+pnpm test:coverage     # Run unit tests with coverage
+
+# Testing - E2E Tests
+pnpm test:e2e          # Run E2E tests (headless)
+pnpm test:e2e:ui       # Run E2E tests with UI (recommended)
+pnpm test:e2e:headed   # Run E2E tests in headed mode
+pnpm test:e2e:debug    # Debug E2E tests
+pnpm test:e2e:report   # View E2E test report
 
 # Linting
-npm run lint       # Run ESLint
-npm run format     # Run Prettier
+pnpm lint          # Run ESLint
+pnpm format        # Run Prettier
 
 # Building
-npm run build      # Create production build
-npm start         # Start production server
+pnpm build         # Create production build
+pnpm start         # Start production server
 ```
 
 ### Git Workflow
@@ -134,6 +136,61 @@ NEXT_PUBLIC_TO_EMAIL=
 
 - API documentation available at [resend](https://resend.com/docs/introduction)
 
+## 🧪 Testing
+
+This project includes comprehensive testing coverage with both unit and end-to-end tests.
+
+### Unit Tests (Jest + React Testing Library)
+
+- **227+ test cases** across 18 test files
+- Complete coverage of components, hooks, utilities, and API routes
+- Run with: `pnpm test`
+
+### E2E Tests (Playwright)
+
+- **120+ test cases** across 7 specification files
+- Multi-browser testing (Chromium, Firefox, WebKit)
+- Mobile responsiveness testing (iPhone, Pixel, Samsung)
+- Accessibility compliance (WCAG 2.1 AA)
+- Run with: `pnpm test:e2e:ui`
+
+### First-Time Setup for E2E Tests
+
+```bash
+# Install Playwright browsers (one-time setup)
+pnpm exec playwright install
+```
+
+### Quick Testing Guide
+
+```bash
+# Unit tests
+pnpm test                    # Run all unit tests
+pnpm test:watch             # Watch mode
+pnpm test:coverage          # With coverage report
+
+# E2E tests
+pnpm test:e2e:ui            # UI mode (recommended for development)
+pnpm test:e2e               # Headless mode (CI/CD)
+pnpm test:e2e:debug         # Debug specific tests
+pnpm test:e2e:report        # View HTML report
+```
+
+### Test Coverage
+
+| Type | Files | Tests | Coverage |
+|------|-------|-------|----------|
+| Unit Tests | 18 | 227+ | Components, Hooks, Utils, API |
+| E2E Tests | 7 | 120+ | Navigation, Forms, Mobile, A11y |
+
+### Testing Documentation
+
+For detailed testing information, see:
+- [Testing Quick Start Guide](./TESTING-QUICK-START.md) - Quick setup and common commands
+- [E2E Test Report](./E2E-TEST-REPORT.md) - Comprehensive E2E test coverage
+- [E2E Testing Summary](./E2E-TESTING-SUMMARY.md) - Executive summary
+- [E2E Documentation](./e2e/README.md) - Detailed E2E testing guide
+
 ## 🐛 Troubleshooting
 
 Common issues and solutions:
@@ -141,17 +198,34 @@ Common issues and solutions:
 1. **Port 3000 already in use**
 
 ```bash
+# On Unix/Mac
 kill -9 $(lsof -t -i:3000)
-# or
-npm run dev -- -p 3001
+
+# Or run on different port
+pnpm dev --port 3001
 ```
 
 2. **Node modules issues**
 
 ```bash
 rm -rf node_modules
-rm package-lock.json
-npm install
+rm pnpm-lock.yaml
+pnpm install
+```
+
+3. **E2E tests: Browser not installed**
+
+```bash
+pnpm exec playwright install
+```
+
+4. **E2E tests: Tests timing out**
+
+Increase timeout in `playwright.config.ts`:
+```typescript
+use: {
+  timeout: 30000, // 30 seconds per test
+}
 ```
 
 ## 📄 License
