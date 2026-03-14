@@ -1,43 +1,42 @@
-"use client";
+'use client';
 
-import React, { useState, useRef } from "react";
-import ProjectCard from "./ProjectCard";
-import ProjectTag from "./ProjectTag";
-import { motion, useInView } from "framer-motion";
+import React, { useState, useRef } from 'react';
+import ProjectCard from './ProjectCard';
+import ProjectTag from './ProjectTag';
+import { motion, useInView } from 'framer-motion';
 
 const projectsData = [
   {
     id: 1,
-    title: "Hulagway",
-    description: "AI-driven image transformation.",
-    image: "/images/projects/1.png",
-    tag: ["All", "Web"],
-    gitUrl: "https://github.com/jhenbertgit/symph-challenge-1",
-    previewUrl: "https://hulagway-ai.vercel.app/",
+    title: 'Hulagway',
+    description: 'AI-driven image transformation.',
+    image: '/images/projects/1.png',
+    tag: ['All', 'Web'],
+    gitUrl: 'https://github.com/jhenbertgit/symph-challenge-1',
+    previewUrl: 'https://hulagway-ai.vercel.app/',
   },
   {
     id: 2,
-    title: "Cash Paluwagan System",
-    description: "Exclusive Paluwagan system for invited members.",
-    image: "/images/projects/2.png",
-    tag: ["All", "Web"],
-    gitUrl: "https://github.com/jhenbertgit/cash-paluwagan-system",
-    previewUrl: "https://cash-paluwagan.vercel.app",
+    title: 'Cash Paluwagan System',
+    description: 'Exclusive Paluwagan system for invited members.',
+    image: '/images/projects/2.png',
+    tag: ['All', 'Web'],
+    gitUrl: 'https://github.com/jhenbertgit/cash-paluwagan-system',
+    previewUrl: 'https://cash-paluwagan.vercel.app',
   },
   {
     id: 3,
-    title: "File Search Tool",
-    description:
-      "Advanced file search with real-time indexing for rapid retrieval.",
-    image: "/images/projects/3.png",
-    tag: ["All", "Desktop"],
-    gitUrl: "https://github.com/jhenbertgit/file-search-tool",
-    previewUrl: "https://github.com/jhenbertgit/file-search-tool/releases",
+    title: 'File Search Tool',
+    description: 'Advanced file search with real-time indexing for rapid retrieval.',
+    image: '/images/projects/3.png',
+    tag: ['All', 'Desktop'],
+    gitUrl: 'https://github.com/jhenbertgit/file-search-tool',
+    previewUrl: 'https://github.com/jhenbertgit/file-search-tool/releases',
   },
 ];
 
 const Projects = () => {
-  const [tag, setTag] = useState("All");
+  const [tag, setTag] = useState('All');
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
 
@@ -45,9 +44,7 @@ const Projects = () => {
     setTag(newTag);
   };
 
-  const filteredProjects = projectsData.filter((project) =>
-    project.tag.includes(tag)
-  );
+  const filteredProjects = projectsData.filter((project) => project.tag.includes(tag));
 
   const cardVariants = {
     initial: { y: 50, opacity: 0 },
@@ -56,25 +53,11 @@ const Projects = () => {
 
   return (
     <section id="projects">
-      <h2 className="text-center text-4xl font-bold text-white mt-4 mb-8 md:mb-12">
-        My Projects
-      </h2>
+      <h2 className="text-center text-4xl font-bold text-white mt-4 mb-8 md:mb-12">My Projects</h2>
       <div className="text-white flex flex-row justify-center items-center gap-2 py-6">
-        <ProjectTag
-          onClick={handleTagChange}
-          name="All"
-          isSelected={tag === "All"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Web"
-          isSelected={tag === "Web"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Desktop"
-          isSelected={tag === "Desktop"}
-        />
+        <ProjectTag onClick={handleTagChange} name="All" isSelected={tag === 'All'} />
+        <ProjectTag onClick={handleTagChange} name="Web" isSelected={tag === 'Web'} />
+        <ProjectTag onClick={handleTagChange} name="Desktop" isSelected={tag === 'Desktop'} />
       </div>
       <ul ref={ref} className="grid md:grid-cols-3 gap-8 md:gap-12">
         {filteredProjects.map((project, index) => (
@@ -82,7 +65,7 @@ const Projects = () => {
             key={index}
             variants={cardVariants}
             initial="initial"
-            animate={isInView ? "animate" : "initial"}
+            animate={isInView ? 'animate' : 'initial'}
             transition={{ duration: 0.3, delay: index * 0.4 }}
           >
             <ProjectCard

@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import React from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { TypeAnimation } from "react-type-animation";
-import { motion } from "framer-motion";
+import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { TypeAnimation } from 'react-type-animation';
+import { motion } from 'framer-motion';
 
 const Hero = () => {
   return (
@@ -18,28 +18,18 @@ const Hero = () => {
         >
           <h1 className="text-white mb-4 text-4xl sm:text-5xl lg:text-8xl lg:leading-normal font-extrabold">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-secondary-500">
-              Hello, I&apos;m{" "}
+              Hello, I&apos;m{' '}
             </span>
             <br></br>
             <TypeAnimation
-              sequence={[
-                "Jhenbert",
-                1000,
-                "Web Developer",
-                1000,
-                "Web3 Architect",
-                1000,
-              ]}
+              sequence={['Jhenbert', 1000, 'Web Developer', 1000, 'Web3 Architect', 1000]}
               wrapper="span"
               speed={50}
               repeat={Infinity}
             />
           </h1>
           <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl">
-            <em>
-              Let&apos;s skip the tech debt and build something that evolves
-              with your needs.
-            </em>
+            <em>Let&apos;s skip the tech debt and build something that evolves with your needs.</em>
           </p>
           <div>
             <Link

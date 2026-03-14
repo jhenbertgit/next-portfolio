@@ -87,9 +87,7 @@ test.describe('Hero Section', () => {
     await expect(heroImage).toBeVisible();
 
     // Verify buttons stack on mobile (w-full class)
-    const buttonStyles = await hireMeButton.evaluate((el) =>
-      window.getComputedStyle(el).width
-    );
+    const buttonStyles = await hireMeButton.evaluate((el) => window.getComputedStyle(el).width);
     expect(buttonStyles).toBeTruthy();
   });
 });

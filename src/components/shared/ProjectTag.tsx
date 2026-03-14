@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 interface Props {
   name: string;
@@ -8,8 +8,8 @@ interface Props {
 
 const ProjectTag = ({ name, onClick, isSelected }: Props) => {
   const buttonStyles = isSelected
-    ? "text-white border-primary-500"
-    : "text-[#ADB7BE] border-slate-600 hover:border-white";
+    ? 'text-white border-primary-500'
+    : 'text-[#ADB7BE] border-slate-600 hover:border-white';
   return (
     <button
       className={`${buttonStyles} rounded-full border-2 px-6 py-3 text-xl cursor-pointer`}

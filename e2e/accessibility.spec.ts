@@ -86,9 +86,7 @@ test.describe('Accessibility Features', () => {
     await expect(focusedElement).toBeVisible();
   });
 
-  test('should allow keyboard navigation through tabs in About section', async ({
-    page,
-  }) => {
+  test('should allow keyboard navigation through tabs in About section', async ({ page }) => {
     await page.locator('#about').scrollIntoViewIfNeeded();
 
     // Focus on Skills tab
@@ -101,9 +99,7 @@ test.describe('Accessibility Features', () => {
     await page.waitForTimeout(300);
 
     // Verify Skills content is visible
-    await expect(
-      page.locator('#about ul li', { hasText: 'TypeScript' })
-    ).toBeVisible();
+    await expect(page.locator('#about ul li', { hasText: 'TypeScript' })).toBeVisible();
 
     // Tab to Education button
     await page.keyboard.press('Tab');
@@ -192,18 +188,14 @@ test.describe('Accessibility Features', () => {
   test('should have sufficient color contrast (visual check)', async ({ page }) => {
     // Check main heading color against background
     const heading = page.locator('h1').first();
-    const color = await heading.evaluate((el) =>
-      window.getComputedStyle(el).color
-    );
+    const color = await heading.evaluate((el) => window.getComputedStyle(el).color);
 
     // White text should be used on dark background
     expect(color).toContain('rgb(255, 255, 255)');
 
     // Check body background
     const main = page.locator('main');
-    const bgColor = await main.evaluate((el) =>
-      window.getComputedStyle(el).backgroundColor
-    );
+    const bgColor = await main.evaluate((el) => window.getComputedStyle(el).backgroundColor);
 
     // Should have dark background
     expect(bgColor).toBeTruthy();
@@ -217,9 +209,7 @@ test.describe('Accessibility Features', () => {
     await expect(focusedElement).toBeVisible();
 
     // Element should have some visual focus indicator
-    const outline = await focusedElement.evaluate((el) =>
-      window.getComputedStyle(el).outline
-    );
+    const outline = await focusedElement.evaluate((el) => window.getComputedStyle(el).outline);
     // Outline might be 'none' but other focus styles may apply
     expect(outline).toBeDefined();
   });
@@ -270,9 +260,7 @@ test.describe('Accessibility Features', () => {
     }
   });
 
-  test('should have proper input types for better mobile experience', async ({
-    page,
-  }) => {
+  test('should have proper input types for better mobile experience', async ({ page }) => {
     await page.locator('#contact').scrollIntoViewIfNeeded();
 
     // Email input should have type="email"
@@ -301,9 +289,7 @@ test.describe('Accessibility Features', () => {
     expect(hasOverflow).toBe(false);
   });
 
-  test('should have skip to content functionality (if implemented)', async ({
-    page,
-  }) => {
+  test('should have skip to content functionality (if implemented)', async ({ page }) => {
     // Check if there's a skip link (common accessibility pattern)
     const skipLink = page.locator('a[href="#main"], a[href="#content"]');
     const skipLinkExists = (await skipLink.count()) > 0;

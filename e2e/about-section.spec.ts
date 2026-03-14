@@ -63,9 +63,7 @@ test.describe('About Section', () => {
     await expect(
       page.locator('#about ul li', { hasText: 'University of the People' })
     ).toBeVisible();
-    await expect(
-      page.locator('#about ul li', { hasText: 'University of Iloilo' })
-    ).toBeVisible();
+    await expect(page.locator('#about ul li', { hasText: 'University of Iloilo' })).toBeVisible();
   });
 
   test('should switch to Certifications tab and display content', async ({ page }) => {

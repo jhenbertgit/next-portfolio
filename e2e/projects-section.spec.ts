@@ -72,9 +72,7 @@ test.describe('Projects Section', () => {
     expect(count).toBe(2);
 
     // Verify web projects are visible
-    await expect(
-      page.locator('#projects', { has: page.locator('text=Hulagway') })
-    ).toBeVisible();
+    await expect(page.locator('#projects', { has: page.locator('text=Hulagway') })).toBeVisible();
     await expect(
       page.locator('#projects', { has: page.locator('text=Cash Paluwagan System') })
     ).toBeVisible();

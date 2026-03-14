@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import React, { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { toast } from "@/hooks/use-toast";
+import React, { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { toast } from '@/hooks/use-toast';
 
 const Email = () => {
   const [isSending, setIsSending] = useState(false);
@@ -16,16 +16,16 @@ const Email = () => {
     const formData = new FormData(form);
 
     const data = {
-      email: formData.get("email") as string,
-      subject: formData.get("subject") as string,
-      message: formData.get("message") as string,
+      email: formData.get('email') as string,
+      subject: formData.get('subject') as string,
+      message: formData.get('message') as string,
     };
-    console.log("data: ", data);
+    console.log('data: ', data);
     try {
-      const response = await fetch("/api/send", {
-        method: "POST",
+      const response = await fetch('/api/send', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify(data),
       });
@@ -35,20 +35,20 @@ const Email = () => {
         form.reset();
 
         toast({
-          title: "Thank you for contacting me!",
+          title: 'Thank you for contacting me!',
           description: responseData.message,
           duration: 5000,
-          className: "success-toast",
+          className: 'success-toast',
         });
       }
     } catch (error) {
-      console.error("Error:", error);
+      console.error('Error:', error);
 
       toast({
-        title: "Error",
-        description: "Message failed to send. Please try again.",
+        title: 'Error',
+        description: 'Message failed to send. Please try again.',
         duration: 5000,
-        className: "error-toast",
+        className: 'error-toast',
       });
     } finally {
       setIsSending(false);
@@ -56,37 +56,22 @@ const Email = () => {
   };
 
   return (
-    <section
-      id="contact"
-      className="grid md:grid-cols-2 my-12 md:my-12 py-24 gap-4 relative"
-    >
+    <section id="contact" className="grid md:grid-cols-2 my-12 md:my-12 py-24 gap-4 relative">
       <div className="bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-900 to-transparent rounded-full h-80 w-80 z-0 blur-lg absolute top-3/4 -left-4 transform -translate-x-1/2 -translate-1/2"></div>
 
       <div>
-        <h5 className="text-xl font-bold text-white my-2">
-          Let&apos;s Connect
-        </h5>
+        <h5 className="text-xl font-bold text-white my-2">Let&apos;s Connect</h5>
         <p className="text-[#ADB7BE] mb-4 max-w-md">
-          {" "}
-          Open to new opportunities and always happy to connect—whether you have
-          a question or just want to say hello, my inbox is ready and waiting!
+          {' '}
+          Open to new opportunities and always happy to connect—whether you have a question or just
+          want to say hello, my inbox is ready and waiting!
         </p>
         <div className="socials flex flex-row gap-2">
           <Link href="https://github.com/jhenbertgit">
-            <Image
-              src="/github-icon.svg"
-              width={32}
-              height={32}
-              alt="Github Icon"
-            />
+            <Image src="/github-icon.svg" width={32} height={32} alt="Github Icon" />
           </Link>
           <Link href="https://www.linkedin.com/in/jhenbert">
-            <Image
-              src="/linkedin-icon.svg"
-              width={32}
-              height={32}
-              alt="Linkedin Icon"
-            />
+            <Image src="/linkedin-icon.svg" width={32} height={32} alt="Linkedin Icon" />
           </Link>
         </div>
       </div>
@@ -94,10 +79,7 @@ const Email = () => {
       <div>
         <form className="flex flex-col" onSubmit={handleSubmit}>
           <div className="mb-6">
-            <label
-              htmlFor="email"
-              className="text-white block mb-2 text-sm font-medium"
-            >
+            <label htmlFor="email" className="text-white block mb-2 text-sm font-medium">
               Your email
             </label>
             <input
@@ -110,10 +92,7 @@ const Email = () => {
             />
           </div>
           <div className="mb-6">
-            <label
-              htmlFor="subject"
-              className="text-white block text-sm mb-2 font-medium"
-            >
+            <label htmlFor="subject" className="text-white block text-sm mb-2 font-medium">
               Subject
             </label>
             <input
@@ -126,10 +105,7 @@ const Email = () => {
             />
           </div>
           <div className="mb-6">
-            <label
-              htmlFor="message"
-              className="text-white block text-sm mb-2 font-medium"
-            >
+            <label htmlFor="message" className="text-white block text-sm mb-2 font-medium">
               Message
             </label>
             <textarea
@@ -168,7 +144,7 @@ const Email = () => {
                 Sending...
               </>
             ) : (
-              "Send Message"
+              'Send Message'
             )}
           </button>
         </form>

@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import React, { useState, useTransition } from "react";
-import TabButton from "./TabButton";
-import Image from "next/image";
+import React, { useState, useTransition } from 'react';
+import TabButton from './TabButton';
+import Image from 'next/image';
 
 const TAB_DATA = [
   {
-    title: "Skills",
-    id: "skills",
+    title: 'Skills',
+    id: 'skills',
     content: (
       <ul className="list-disc pl-2">
         <li>TypeScript</li>
@@ -20,8 +20,8 @@ const TAB_DATA = [
     ),
   },
   {
-    title: "Education",
-    id: "education",
+    title: 'Education',
+    id: 'education',
     content: (
       <ul className="list-disc pl-2">
         <li>University of the People</li>
@@ -30,8 +30,8 @@ const TAB_DATA = [
     ),
   },
   {
-    title: "Certifications",
-    id: "certifications",
+    title: 'Certifications',
+    id: 'certifications',
     content: (
       <ul className="list-disc pl-2">
         <li>JavaScript Essentials 1</li>
@@ -40,14 +40,13 @@ const TAB_DATA = [
         <li>Managing Security in Google Cloud</li>
         <li>Operating Systems: Overview, Administration, and Security</li>
         <li>Cyber Incident Response</li>
-        <li>Introduction to Generative AI</li>
       </ul>
     ),
   },
 ];
 
 const About = () => {
-  const [tab, setTab] = useState("skills");
+  const [tab, setTab] = useState('skills');
   const [, startTransition] = useTransition();
 
   const handleTabChange = (id: string) => {
@@ -75,45 +74,33 @@ const About = () => {
 
         {/* Content Section */}
         <div className="mt-6 md:mt-0 text-left flex flex-col h-full">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            About Me
-          </h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">About Me</h2>
           <p className="text-base text-justify lg:text-lg leading-relaxed">
-            I architect performant web solutions that blend cutting-edge tools
-            with client-centric development. My focus on Next.js ISR/SSR and
-            Nest.js microservices ensures seamless user experiences, while
-            Prisma migrations and Redis caching optimize backend stability.
-            Let&apos;s transform your vision into a high-performance digital
-            product — with 40% faster delivery cycles than traditional MERN
-            stacks.
+            I architect performant web solutions that blend cutting-edge tools with client-centric
+            development. My focus on Next.js ISR/SSR and Nest.js microservices ensures seamless user
+            experiences, while Prisma migrations and Redis caching optimize backend stability.
+            Let&apos;s transform your vision into a high-performance digital product — with 40%
+            faster delivery cycles than traditional MERN stacks.
           </p>
 
           {/* Tab Buttons - Scrollable on small screens */}
           <div className="flex flex-row justify-start mt-8 space-x-4 overflow-x-auto pb-2 lg:overflow-visible">
-            <TabButton
-              selectTab={() => handleTabChange("skills")}
-              active={tab === "skills"}
-            >
+            <TabButton selectTab={() => handleTabChange('skills')} active={tab === 'skills'}>
               Skills
             </TabButton>
-            <TabButton
-              selectTab={() => handleTabChange("education")}
-              active={tab === "education"}
-            >
+            <TabButton selectTab={() => handleTabChange('education')} active={tab === 'education'}>
               Education
             </TabButton>
             <TabButton
-              selectTab={() => handleTabChange("certifications")}
-              active={tab === "certifications"}
+              selectTab={() => handleTabChange('certifications')}
+              active={tab === 'certifications'}
             >
               Certifications
             </TabButton>
           </div>
 
           {/* Tab Content */}
-          <div className="mt-8">
-            {TAB_DATA.find((t) => t.id === tab)?.content}
-          </div>
+          <div className="mt-8">{TAB_DATA.find((t) => t.id === tab)?.content}</div>
         </div>
       </div>
     </section>

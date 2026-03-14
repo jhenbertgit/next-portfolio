@@ -86,8 +86,8 @@ test.describe('Contact Form', () => {
     await submitButton.click();
 
     // Browser validation should prevent submission
-    const validationMessage = await emailInput.evaluate((el: HTMLInputElement) =>
-      el.validationMessage
+    const validationMessage = await emailInput.evaluate(
+      (el: HTMLInputElement) => el.validationMessage
     );
     expect(validationMessage).toBeTruthy();
   });

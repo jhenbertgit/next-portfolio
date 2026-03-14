@@ -52,9 +52,7 @@ test.describe('Mobile Responsiveness', () => {
         await expect(heroImage).toBeVisible();
 
         // Buttons should stack vertically (full width on mobile)
-        const buttonWidth = await hireMeButton.evaluate((el) =>
-          window.getComputedStyle(el).width
-        );
+        const buttonWidth = await hireMeButton.evaluate((el) => window.getComputedStyle(el).width);
         expect(buttonWidth).toBeTruthy();
       });
 
@@ -121,9 +119,7 @@ test.describe('Mobile Responsiveness', () => {
         await expect(submitButton).toBeVisible();
 
         // Form fields should be full width
-        const emailWidth = await emailInput.evaluate((el) =>
-          window.getComputedStyle(el).width
-        );
+        const emailWidth = await emailInput.evaluate((el) => window.getComputedStyle(el).width);
         expect(emailWidth).toBeTruthy();
       });
 
@@ -161,9 +157,7 @@ test.describe('Mobile Responsiveness', () => {
 
       test('should render text with proper sizing', async ({ page }) => {
         const heading = page.locator('h1').first();
-        const fontSize = await heading.evaluate((el) =>
-          window.getComputedStyle(el).fontSize
-        );
+        const fontSize = await heading.evaluate((el) => window.getComputedStyle(el).fontSize);
 
         // Font size should be set (not checking exact value as it's responsive)
         expect(fontSize).toBeTruthy();

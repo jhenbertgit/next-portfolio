@@ -1,5 +1,5 @@
-import React from 'react'
-import { render, screen } from '@testing-library/react'
+import React from 'react';
+import { render, screen } from '@testing-library/react';
 import {
   Toast,
   ToastAction,
@@ -8,12 +8,12 @@ import {
   ToastProvider,
   ToastTitle,
   ToastViewport,
-} from './toast'
+} from './toast';
 
 // Mock lucide-react
 jest.mock('lucide-react', () => ({
   X: () => <span data-testid="x-icon">X</span>,
-}))
+}));
 
 describe('Toast UI Components', () => {
   describe('ToastProvider', () => {
@@ -22,9 +22,9 @@ describe('Toast UI Components', () => {
         <ToastProvider>
           <div>Test Content</div>
         </ToastProvider>
-      )
-      expect(screen.getByText('Test Content')).toBeInTheDocument()
-    })
+      );
+      expect(screen.getByText('Test Content')).toBeInTheDocument();
+    });
 
     it('should render without errors', () => {
       expect(() =>
@@ -33,9 +33,9 @@ describe('Toast UI Components', () => {
             <div>Test</div>
           </ToastProvider>
         )
-      ).not.toThrow()
-    })
-  })
+      ).not.toThrow();
+    });
+  });
 
   describe('Toast', () => {
     it('should render toast with default variant', () => {
@@ -45,9 +45,9 @@ describe('Toast UI Components', () => {
             <div>Toast Content</div>
           </Toast>
         </ToastProvider>
-      )
-      expect(screen.getByText('Toast Content')).toBeInTheDocument()
-    })
+      );
+      expect(screen.getByText('Toast Content')).toBeInTheDocument();
+    });
 
     it('should render toast with destructive variant', () => {
       render(
@@ -56,9 +56,9 @@ describe('Toast UI Components', () => {
             <div>Error Toast</div>
           </Toast>
         </ToastProvider>
-      )
-      expect(screen.getByText('Error Toast')).toBeInTheDocument()
-    })
+      );
+      expect(screen.getByText('Error Toast')).toBeInTheDocument();
+    });
 
     it('should render without errors', () => {
       expect(() => {
@@ -68,10 +68,10 @@ describe('Toast UI Components', () => {
               <div>Test</div>
             </Toast>
           </ToastProvider>
-        )
-      }).not.toThrow()
-    })
-  })
+        );
+      }).not.toThrow();
+    });
+  });
 
   describe('ToastTitle', () => {
     it('should render title text', () => {
@@ -81,9 +81,9 @@ describe('Toast UI Components', () => {
             <ToastTitle>Test Title</ToastTitle>
           </Toast>
         </ToastProvider>
-      )
-      expect(screen.getByText('Test Title')).toBeInTheDocument()
-    })
+      );
+      expect(screen.getByText('Test Title')).toBeInTheDocument();
+    });
 
     it('should render with custom className', () => {
       render(
@@ -92,11 +92,11 @@ describe('Toast UI Components', () => {
             <ToastTitle className="custom-title">Title</ToastTitle>
           </Toast>
         </ToastProvider>
-      )
-      const title = screen.getByText('Title')
-      expect(title).toBeInTheDocument()
-    })
-  })
+      );
+      const title = screen.getByText('Title');
+      expect(title).toBeInTheDocument();
+    });
+  });
 
   describe('ToastDescription', () => {
     it('should render description text', () => {
@@ -106,24 +106,22 @@ describe('Toast UI Components', () => {
             <ToastDescription>Test Description</ToastDescription>
           </Toast>
         </ToastProvider>
-      )
-      expect(screen.getByText('Test Description')).toBeInTheDocument()
-    })
+      );
+      expect(screen.getByText('Test Description')).toBeInTheDocument();
+    });
 
     it('should render with custom className', () => {
       render(
         <ToastProvider>
           <Toast>
-            <ToastDescription className="custom-description">
-              Description
-            </ToastDescription>
+            <ToastDescription className="custom-description">Description</ToastDescription>
           </Toast>
         </ToastProvider>
-      )
-      const description = screen.getByText('Description')
-      expect(description).toBeInTheDocument()
-    })
-  })
+      );
+      const description = screen.getByText('Description');
+      expect(description).toBeInTheDocument();
+    });
+  });
 
   describe('ToastClose', () => {
     it('should render close button with icon', () => {
@@ -134,11 +132,11 @@ describe('Toast UI Components', () => {
             <ToastClose />
           </Toast>
         </ToastProvider>
-      )
-      const closeIcon = screen.getByTestId('x-icon')
-      expect(closeIcon).toBeInTheDocument()
-    })
-  })
+      );
+      const closeIcon = screen.getByTestId('x-icon');
+      expect(closeIcon).toBeInTheDocument();
+    });
+  });
 
   describe('ToastAction', () => {
     it('should render action button', () => {
@@ -149,9 +147,9 @@ describe('Toast UI Components', () => {
             <ToastAction altText="Retry">Retry</ToastAction>
           </Toast>
         </ToastProvider>
-      )
-      expect(screen.getByText('Retry')).toBeInTheDocument()
-    })
+      );
+      expect(screen.getByText('Retry')).toBeInTheDocument();
+    });
 
     it('should render with custom className', () => {
       render(
@@ -163,11 +161,11 @@ describe('Toast UI Components', () => {
             </ToastAction>
           </Toast>
         </ToastProvider>
-      )
-      const action = screen.getByText('Action')
-      expect(action).toBeInTheDocument()
-    })
-  })
+      );
+      const action = screen.getByText('Action');
+      expect(action).toBeInTheDocument();
+    });
+  });
 
   describe('ToastViewport', () => {
     it('should render viewport', () => {
@@ -175,9 +173,9 @@ describe('Toast UI Components', () => {
         <ToastProvider>
           <ToastViewport />
         </ToastProvider>
-      )
-      expect(true).toBe(true)
-    })
+      );
+      expect(true).toBe(true);
+    });
 
     it('should render without errors', () => {
       expect(() => {
@@ -185,10 +183,10 @@ describe('Toast UI Components', () => {
           <ToastProvider>
             <ToastViewport />
           </ToastProvider>
-        )
-      }).not.toThrow()
-    })
-  })
+        );
+      }).not.toThrow();
+    });
+  });
 
   describe('Toast Integration', () => {
     it('should render complete toast with all components', () => {
@@ -204,13 +202,13 @@ describe('Toast UI Components', () => {
           </Toast>
           <ToastViewport />
         </ToastProvider>
-      )
+      );
 
-      expect(screen.getByText('Success')).toBeInTheDocument()
-      expect(screen.getByText('Your action was successful')).toBeInTheDocument()
-      expect(screen.getByText('Undo')).toBeInTheDocument()
-      expect(screen.getByTestId('x-icon')).toBeInTheDocument()
-    })
+      expect(screen.getByText('Success')).toBeInTheDocument();
+      expect(screen.getByText('Your action was successful')).toBeInTheDocument();
+      expect(screen.getByText('Undo')).toBeInTheDocument();
+      expect(screen.getByTestId('x-icon')).toBeInTheDocument();
+    });
 
     it('should handle toast without description', () => {
       render(
@@ -220,10 +218,10 @@ describe('Toast UI Components', () => {
             <ToastClose />
           </Toast>
         </ToastProvider>
-      )
+      );
 
-      expect(screen.getByText('Simple Toast')).toBeInTheDocument()
-    })
+      expect(screen.getByText('Simple Toast')).toBeInTheDocument();
+    });
 
     it('should handle toast without action', () => {
       render(
@@ -234,10 +232,10 @@ describe('Toast UI Components', () => {
             <ToastClose />
           </Toast>
         </ToastProvider>
-      )
+      );
 
-      expect(screen.getByText('Info')).toBeInTheDocument()
-      expect(screen.getByText('Information message')).toBeInTheDocument()
-    })
-  })
-})
+      expect(screen.getByText('Info')).toBeInTheDocument();
+      expect(screen.getByText('Information message')).toBeInTheDocument();
+    });
+  });
+});
